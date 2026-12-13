@@ -411,7 +411,18 @@ export function getStoredOrders(): OrderItem[] {
     const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if (Array.isArray(parsed)) {
+        const cleaned = parsed.filter(
+          (o: OrderItem) =>
+            o.id !== 'BSN-ORD-882194' &&
+            o.orderNumber !== 'BSN-ORD-882194' &&
+            o.address !== 'Plot 42, Royal Farm Heritage'
+        );
+        if (cleaned.length !== parsed.length) {
+          localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(cleaned));
+        }
+        return cleaned;
+      }
     }
   } catch {
     // fallback
@@ -430,7 +441,10 @@ export function saveStoredOrders(orders: OrderItem[]): void {
 
 export function buildWhatsAppOrderUpdateUrl(order: OrderItem, fallbackPhone?: string): string {
   const custName = order.customerName || 'Valued Customer';
-  const rawPhone = order.phone?.replace(/\D/g, '') || fallbackPhone?.replace(/\D/g, '') || '916375065956';
+  const rawPhone =
+    order.phone?.replace(/\D/g, '') ||
+    fallbackPhone?.replace(/\D/g, '') ||
+    DEFAULT_STORE_CONFIG.whatsappNumber;
   const targetPhone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
   const statusWord =
     order.status === 'dispatched'

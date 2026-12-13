@@ -29,11 +29,14 @@ export interface CouponItem {
 }
 
 const API_BASE = ((import.meta as any).env?.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+const IS_REMOTE_BACKEND = /^https?:\/\//i.test(API_BASE);
+const DEFAULT_READ_TIMEOUT_MS = IS_REMOTE_BACKEND ? 20000 : 2500;
+const DEFAULT_WRITE_TIMEOUT_MS = IS_REMOTE_BACKEND ? 25000 : 4500;
 
 async function fetchWithTimeout(
   url: string,
   options: RequestInit = {},
-  timeoutMs = 2500
+  timeoutMs = DEFAULT_READ_TIMEOUT_MS
 ): Promise<Response> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
@@ -44,11 +47,20 @@ async function fetchWithTimeout(
   }
 }
 
+let warmupTriggered = false;
+
 export const api = {
+  // Non-blocking background ping so free-tier Render instance wakes up while user browses
+  warmup(): void {
+    if (warmupTriggered || !IS_REMOTE_BACKEND) return;
+    warmupTriggered = true;
+    fetch(`${API_BASE}/health`, { method: 'GET' }).catch(() => {});
+  },
+
   // Health Check
   async health(): Promise<boolean> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/health`, {}, 2000);
+      const res = await fetchWithTimeout(`${API_BASE}/health`, {}, IS_REMOTE_BACKEND ? 30000 : 2000);
       const data = await res.json();
       return data.status === 'online';
     } catch {
@@ -80,7 +92,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(product)
         },
-        4500
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (json.success) return json.data;
@@ -99,7 +111,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(updates)
         },
-        4500
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (json.success) return json.data;
@@ -111,7 +123,7 @@ export const api = {
 
   async deleteProduct(id: string): Promise<boolean> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/products/${id}`, { method: 'DELETE' }, 4000);
+      const res = await fetchWithTimeout(`${API_BASE}/products/${id}`, { method: 'DELETE' }, DEFAULT_WRITE_TIMEOUT_MS);
       const json = await res.json();
       return !!json.success;
     } catch (e) {
@@ -144,7 +156,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(orderData)
         },
-        5000
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (json.success) return json.data;
@@ -168,7 +180,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ status, courier, trackingNo })
         },
-        4000
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (json.success) return json.data;
@@ -199,7 +211,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ code })
         },
-        3000
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (json.success) {
@@ -220,7 +232,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ code, discountPercent, description })
         },
-        4000
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (json.success) return json.data;
@@ -240,7 +252,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ pin })
         },
-        3000
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       return !!json.success;
@@ -269,7 +281,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(params)
         },
-        4000
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (res.ok && json.success) {
@@ -322,7 +334,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(params)
         },
-        4000
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (res.ok && json.success) return true;
@@ -362,7 +374,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ amount, currency: 'INR', receipt })
         },
-        4500
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (res.ok && json.success && json.orderId) {
@@ -393,7 +405,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(params)
         },
-        4500
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       return Boolean(res.ok && json.success && json.verified);
@@ -407,7 +419,7 @@ export const api = {
       const qs = new URLSearchParams();
       if (params.email) qs.set('email', params.email);
       if (params.phone) qs.set('phone', params.phone);
-      const res = await fetchWithTimeout(`${API_BASE}/auth/profile?${qs.toString()}`, {}, 2500);
+      const res = await fetchWithTimeout(`${API_BASE}/auth/profile?${qs.toString()}`, {}, DEFAULT_READ_TIMEOUT_MS);
       const json = await res.json();
       if (res.ok && json.success && json.data) return json.data;
     } catch {
@@ -425,7 +437,7 @@ export const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(profile)
         },
-        3000
+        DEFAULT_WRITE_TIMEOUT_MS
       );
       const json = await res.json();
       if (res.ok && json.success && json.data) return json.data;

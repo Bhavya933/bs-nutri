@@ -219,36 +219,7 @@ export const AdminDashboardPage: React.FC = () => {
       try {
         const localOrders = getStoredOrders();
         const apiOrders = await api.getOrders();
-        let merged = mergeOrders(apiOrders, localOrders);
-
-        if (merged.length === 0) {
-          merged = [
-            {
-              id: 'BSN-ORD-882194',
-              orderNumber: 'BSN-ORD-882194',
-              date: new Date().toLocaleDateString('en-IN', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric'
-              }),
-              items: 'Pure Desi Gir Cow Vedic Bilona Ghee (1 Litre) × 1',
-              total: 2400,
-              status: 'processing',
-              statusText: 'Processing',
-              eta: 'Dispatch in 24 hours',
-              courier: 'BlueDart Express Air',
-              trackingNo: 'BD-994821034',
-              customerName: 'Bhavya Kumawat',
-              phone: '+91 6375065956',
-              address: 'Plot 42, Royal Farm Heritage',
-              city: 'Jaipur',
-              pincode: '302020',
-              paymentMethod: 'whatsapp',
-              createdAt: Date.now()
-            }
-          ];
-          saveStoredOrders(merged);
-        }
+        const merged = mergeOrders(apiOrders, localOrders);
 
         const signature = merged
           .map((o) => `${o.id}:${o.status}:${o.trackingNo || ''}:${o.courier || ''}:${o.total}`)

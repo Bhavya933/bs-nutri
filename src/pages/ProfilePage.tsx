@@ -33,20 +33,14 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { productsData } from '../data/products';
 import confetti from 'canvas-confetti';
+import { getStoredOrders } from '../utils/storeAutomation';
 
 export const ProfilePage: React.FC = () => {
   const { user, logout, openAuthModal, openPhoneModal, updateProfile } = useAuth();
   const { addToCart } = useCart();
   
-  // Real orders loaded from localStorage
-  const [orders, setOrders] = useState<any[]>(() => {
-    try {
-      const saved = localStorage.getItem('bs_nutri_orders');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  // Real orders loaded from localStorage (excluding legacy demo order)
+  const [orders, setOrders] = useState<any[]>(() => getStoredOrders());
 
   // Active live order (if any in processing/in_transit)
   const activeOrderData: TrackingOrderData | null = orders.length > 0 ? {
@@ -252,7 +246,9 @@ export const ProfilePage: React.FC = () => {
             </Link>
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/10">
               <span className="text-xs text-emerald-200 font-medium block">Total Saved 🏷️</span>
-              <span className="font-serif font-black text-lg sm:text-xl text-white mt-0.5 block">{orders.length > 0 ? '₹840 OFF' : '₹0'}</span>
+              <span className="font-serif font-black text-lg sm:text-xl text-white mt-0.5 block">
+                {orders.length > 0 ? 'Active Offers' : '₹0'}
+              </span>
               <span className="text-[10px] text-emerald-200/80 mt-0.5 block">Coupons &amp; Prepaid Discounts</span>
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/10">
@@ -283,7 +279,9 @@ export const ProfilePage: React.FC = () => {
               <span className="font-serif font-bold text-sm sm:text-base text-[#00382B] block">
                 Order History
               </span>
-              <span className="text-xs text-gray-500 font-medium">4 Orders Placed • Live Tracking</span>
+              <span className="text-xs text-gray-500 font-medium">
+                {orders.length} Order{orders.length === 1 ? '' : 's'} Placed • Live Tracking
+              </span>
             </div>
           </Link>
 

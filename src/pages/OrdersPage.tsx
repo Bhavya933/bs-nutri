@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { TrackingModal, TrackingOrderData } from '../components/TrackingModal';
+import { getStoredOrders } from '../utils/storeAutomation';
 import { useCart } from '../context/CartContext';
 import { productsData } from '../data/products';
 import confetti from 'canvas-confetti';
@@ -44,21 +45,11 @@ export const OrdersPage: React.FC = () => {
   const [invoiceDownloaded, setInvoiceDownloaded] = useState<string | null>(null);
   const [selectedTrackingOrder, setSelectedTrackingOrder] = useState<TrackingOrderData | null>(null);
 
-  const [ordersList, setOrdersList] = useState<OrderItem[]>(() => {
-    try {
-      const saved = localStorage.getItem('bs_nutri_orders');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [ordersList, setOrdersList] = useState<OrderItem[]>(() => getStoredOrders() as unknown as OrderItem[]);
 
   useEffect(() => {
     const syncOrders = () => {
-      try {
-        const saved = localStorage.getItem('bs_nutri_orders');
-        if (saved) setOrdersList(JSON.parse(saved));
-      } catch {}
+      setOrdersList(getStoredOrders() as unknown as OrderItem[]);
     };
     window.addEventListener('bs_nutri_orders_updated', syncOrders);
     window.addEventListener('storage', syncOrders);

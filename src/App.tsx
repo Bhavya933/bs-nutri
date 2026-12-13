@@ -1,5 +1,6 @@
-import { useState, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { api } from './services/api';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SmoothScroll } from './components/SmoothScroll';
@@ -59,6 +60,10 @@ const ProtectedCustomerRoute: React.FC<{ children: React.ReactElement }> = ({ ch
 function AppContent() {
   const [isLabModalOpen, setIsLabModalOpen] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    api.warmup();
+  }, []);
 
   // Determine if on isolated Admin / Owner portal
   const isAdminRoute = location.pathname === '/admin' || location.pathname === '/owner';
