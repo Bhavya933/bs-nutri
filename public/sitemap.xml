@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Primary Landing Page -->
+  <url>
+    <loc>https://bsnutri.com/</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Shop & Category Pages -->
+  <url>
+    <loc>https://bsnutri.com/shop</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/shop?category=ghee</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/shop?category=oils</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/shop?category=combos</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Product Detail Pages: Ghee -->
+  <url>
+    <loc>https://bsnutri.com/product/ghee-pure-desi-1l</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://bsnutri.com/assets/images/products/Cow%20Ghee/Artboard%202.png</image:loc>
+      <image:title>BS Nutri Pure Desi Cow Ghee 1L Glass Jar</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/product/ghee-pure-desi-500ml</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://bsnutri.com/assets/images/products/Cow%20Ghee/Artboard%202.png</image:loc>
+      <image:title>BS Nutri Pure Desi Cow Ghee 500ml Jar</image:title>
+    </image:image>
+  </url>
+
+  <!-- Product Detail Pages: Cold-Pressed Cooking Oils -->
+  <url>
+    <loc>https://bsnutri.com/product/oil-black-mustard-1l</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://bsnutri.com/assets/images/products/Black%20mustred/Artboard%201.png</image:loc>
+      <image:title>BS Nutri Wood-Pressed Black Mustard Oil (Kali Sarson) 1L</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/product/oil-mustard-1l</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://bsnutri.com/assets/images/products/Yellow%20Mustred/Artboard%201.png</image:loc>
+      <image:title>BS Nutri Cold-Pressed Yellow Mustard Oil (Peeli Sarson) 1L</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/product/oil-coconut-1l</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://bsnutri.com/assets/images/products/Coconut%20oil/Artboard%203.png</image:loc>
+      <image:title>BS Nutri Extra Virgin Cold-Pressed Coconut Oil 1L</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/product/oil-groundnut-1l</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://bsnutri.com/assets/images/products/Groundnut%20oil/Artboard%201.png</image:loc>
+      <image:title>BS Nutri Wood-Pressed Groundnut Oil (Moongfali Tel) 1L</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/product/oil-sesame-1l</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://bsnutri.com/assets/images/products/Sesame%20oil/Artboard%201.png</image:loc>
+      <image:title>BS Nutri Wood-Pressed Black Sesame Oil (Kala Til Tel) 1L</image:title>
+    </image:image>
+  </url>
+
+  <!-- Product Detail Pages: Combos -->
+  <url>
+    <loc>https://bsnutri.com/product/combo-ghee-mustard-oil</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Company & Story Pages -->
+  <url>
+    <loc>https://bsnutri.com/our-story</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/about</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/quality</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/recipes</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/contact</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/faq</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/track-order</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Legal & Policies -->
+  <url>
+    <loc>https://bsnutri.com/privacy-policy</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/shipping-policy</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/refund-policy</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/terms-of-service</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bsnutri.com/sitemap</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

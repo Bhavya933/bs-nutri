@@ -1,0 +1,20 @@
+# robots.txt for BS Nutri
+# https://bsnutri.com
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /owner
+Disallow: /checkout
+Disallow: /account
+Disallow: /orders
+Disallow: /my-orders
+Disallow: /profile
+Disallow: /addresses
+Disallow: /saved-addresses
+Disallow: /login
+Disallow: /signup
+Disallow: /api/
+
+# Sitemaps
+Sitemap: https://bsnutri.com/sitemap.xml
